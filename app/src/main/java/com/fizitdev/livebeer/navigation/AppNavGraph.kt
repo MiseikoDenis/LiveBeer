@@ -6,10 +6,10 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
-import com.fizitdev.livebeer.screen.home.HomeScreen
-import com.fizitdev.livebeer.screen.info.InfoScreen
-import com.fizitdev.livebeer.screen.profile.ProfileScreen
-import com.fizitdev.livebeer.screen.shop.ShopScreen
+import com.fizitdev.livebeer.presentation.home.HomeScreen
+import com.fizitdev.livebeer.presentation.info.InfoScreen
+import com.fizitdev.livebeer.presentation.profile.ProfileScreen
+import com.fizitdev.livebeer.presentation.shop.ShopScreen
 
 @Composable
 fun AppNavGraph(

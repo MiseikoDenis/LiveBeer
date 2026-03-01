@@ -1,0 +1,17 @@
+package com.fizitdev.livebeer.data.di
+
+import com.fizitdev.livebeer.data.repository.ContentRepositoryImpl
+import com.fizitdev.livebeer.domain.repository.ContentRepository
+import com.squareup.anvil.annotations.ContributesTo
+import dagger.Binds
+import dagger.Module
+import javax.inject.Singleton
+
+@Module
+@ContributesTo(com.fizitdev.livebeer.di.AppScope::class)
+abstract class DataModule {
+
+    @Binds
+    @Singleton
+    abstract fun bindContentRepository(impl: ContentRepositoryImpl): ContentRepository
+}

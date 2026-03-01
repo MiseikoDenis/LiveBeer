@@ -14,6 +14,8 @@ import androidx.navigation.compose.rememberNavController
 import com.fizitdev.livebeer.navigation.AppNavGraph
 import com.fizitdev.livebeer.navigation.BOTTOM_BAR_ROUTES
 import com.fizitdev.livebeer.navigation.BottomNavBar
+import androidx.compose.runtime.CompositionLocalProvider
+import com.fizitdev.livebeer.presentation.util.LocalViewModelFactory
 import com.fizitdev.livebeer.ui.theme.LiveBeerTheme
 
 class MainActivity : ComponentActivity() {
@@ -22,10 +24,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val appComponent = (application as LiveBeerApplication).appComponent
         appComponent.inject(this)
+        val viewModelFactory = appComponent.viewModelFactory()
         enableEdgeToEdge()
         setContent {
             LiveBeerTheme {
-                MainScreen()
+                CompositionLocalProvider(LocalViewModelFactory provides viewModelFactory) {
+                    MainScreen()
+                }
             }
         }
     }

@@ -1,4 +1,4 @@
-package com.fizitdev.livebeer.screen.info
+package com.fizitdev.livebeer.presentation.info
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -6,14 +6,20 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.fizitdev.livebeer.R
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.fizitdev.livebeer.presentation.util.LocalViewModelFactory
 
 @Composable
-fun InfoScreen() {
+fun InfoScreen(
+    viewModel: InfoViewModel = viewModel(factory = LocalViewModelFactory.current)
+) {
+    val content by viewModel.content.collectAsState()
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -21,6 +27,6 @@ fun InfoScreen() {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(stringResource(R.string.screen_info))
+        Text(content)
     }
 }
