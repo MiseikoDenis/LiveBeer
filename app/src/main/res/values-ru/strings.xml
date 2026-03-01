@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LiveBeer</string>
+
+    <!-- Bottom navigation tabs -->
+    <string name="tab_home">Главная</string>
+    <string name="tab_info">Информация</string>
+    <string name="tab_shop">Магазин</string>
+    <string name="tab_profile">Профиль</string>
+
+    <!-- Screen titles -->
+    <string name="screen_home">Главная</string>
+    <string name="screen_info">Информация</string>
+    <string name="screen_shop">Магазин</string>
+    <string name="screen_profile">Профиль</string>
+</resources>
