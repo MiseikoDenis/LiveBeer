@@ -6,6 +6,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navigation
+import com.fizitdev.livebeer.presentation.auth.AuthChoiceScreen
+import com.fizitdev.livebeer.presentation.auth.LoginScreen
+import com.fizitdev.livebeer.presentation.auth.RegisterScreen
 import com.fizitdev.livebeer.presentation.home.HomeScreen
 import com.fizitdev.livebeer.presentation.info.InfoScreen
 import com.fizitdev.livebeer.presentation.profile.ProfileScreen
@@ -18,14 +21,26 @@ fun AppNavGraph(
 ) {
     NavHost(
         navController = navController,
-        startDestination = Routes.HOME,
+        startDestination = Routes.AUTH_CHOICE,
         modifier = modifier
     ) {
+        composable(Routes.AUTH_CHOICE) {
+            AuthChoiceScreen(navController = navController)
+        }
+
+        composable(Routes.LOGIN) {
+            LoginScreen(navController = navController)
+        }
+
+        composable(Routes.REGISTER) {
+            RegisterScreen(navController = navController)
+        }
+
         navigation(
             route = NavTab.HOME.route,
             startDestination = "home_root"
         ) {
-            composable("home_root") { HomeScreen() }
+            composable("home_root") { HomeScreen(navController = navController) }
         }
 
         navigation(
@@ -46,7 +61,7 @@ fun AppNavGraph(
             route = NavTab.PROFILE.route,
             startDestination = "profile_root"
         ) {
-            composable("profile_root") { ProfileScreen() }
+            composable("profile_root") { ProfileScreen(navController = navController) }
         }
     }
 }

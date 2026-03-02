@@ -7,6 +7,8 @@ import androidx.compose.runtime.Composable
 private val LiveBeerLightColorScheme = lightColorScheme(
     primary = AppPrimary,
     onPrimary = AppOnPrimary,
+    inversePrimary = AppAccentBlue,
+    inverseSurface = AppLabelGray,
     background = AppBackground,
     onBackground = AppOnBackground,
     surface = AppSurface,

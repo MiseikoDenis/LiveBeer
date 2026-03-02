@@ -20,6 +20,9 @@ enum class NavTab(
 }
 
 object Routes {
+    const val AUTH_CHOICE = "auth_choice"
+    const val LOGIN = "login"
+    const val REGISTER = "register"
     const val HOME = "home"
     const val INFO = "info"
     const val SHOP = "shop"

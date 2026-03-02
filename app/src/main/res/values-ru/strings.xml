@@ -2,15 +2,45 @@
 <resources>
     <string name="app_name">LiveBeer</string>
 
-    <!-- Bottom navigation tabs -->
     <string name="tab_home">Главная</string>
     <string name="tab_info">Информация</string>
     <string name="tab_shop">Магазин</string>
     <string name="tab_profile">Профиль</string>
 
-    <!-- Screen titles -->
     <string name="screen_home">Главная</string>
     <string name="screen_info">Информация</string>
     <string name="screen_shop">Магазин</string>
     <string name="screen_profile">Профиль</string>
+
+    <string name="auth_title">Программа лояльности для клиентов LiveBeer</string>
+    <string name="auth_login">Вход</string>
+    <string name="auth_register">Регистрация</string>
+    <string name="auth_guest">Войти без регистрации</string>
+    <string name="auth_login_stub">Экран логина (стаб)</string>
+    <string name="auth_register_stub">Экран регистрации (стаб)</string>
+    <string name="auth_logout">Выйти</string>
+    <string name="auth_register_title">Регистрация аккаунта</string>
+    <string name="auth_register_text">Заполните поля данных ниже</string>
+    <string name="auth_phone_label">Номер телефона</string>
+    <string name="auth_name_label">Ваше имя</string>
+    <string name="auth_birth_label">Дата рождения</string>
+    <string name="auth_agreement">Я согласен с условиями обработки персональных данных</string>
+    <string name="auth_agreement_link">условиями обработки персональных данных</string>
+    <string name="auth_register_button">Зарегистрироваться</string>
+    <string name="auth_form_error">Заполните все поля и подтвердите согласие</string>
+    <string name="auth_back">Назад</string>
+    <string name="number_placeholder">+7</string>
+    <string name="name_placeholder">Введите имя</string>
+    <string name="date_placeholder">ДД.ММ.ГГ</string>
+    <string name="auth_agreement_toast">Тут должна быть ссылка на соглашение</string>
+    <string name="birth_date_title">Выберите дату</string>
+    <string name="birth_date_done">Готово</string>
+    <string name="auth_login_title">Введите ваш номер телефона</string>
+    <string name="auth_login_button">Далее</string>
+    <string name="auth_login_no_account">У вас нет аккаунта?</string>
+    <string name="auth_login_error_empty">Введите номер телефона</string>
+    <string name="auth_login_error_not_found">Указанный номер не найден</string>
+    <string name="home_unauthorized_title">Войдите в приложение</string>
+    <string name="home_unauthorized_subtitle">Чтобы копить баллы и литры, вам надо  авторизоваться в приложении</string>
+    <string name="home_unauthorized_enter">Войти</string>
 </resources>

@@ -2,15 +2,45 @@
 <resources>
     <string name="app_name">LiveBeer</string>
 
-    <!-- Bottom navigation tabs -->
     <string name="tab_home">Home</string>
     <string name="tab_info">Info</string>
     <string name="tab_shop">Shop</string>
     <string name="tab_profile">Profile</string>
 
-    <!-- Screen titles -->
     <string name="screen_home">Home</string>
     <string name="screen_info">Info</string>
     <string name="screen_shop">Shop</string>
     <string name="screen_profile">Profile</string>
+
+    <string name="auth_title">Loyalty program for LiveBeer customers</string>
+    <string name="auth_login">Log in</string>
+    <string name="auth_register">Sign up</string>
+    <string name="auth_guest">Continue without account</string>
+    <string name="auth_login_stub">Login screen (stub)</string>
+    <string name="auth_register_stub">Registration screen (stub)</string>
+    <string name="auth_logout">Log out</string>
+    <string name="auth_register_title">Account registration</string>
+    <string name="auth_phone_label">Phone number</string>
+    <string name="auth_name_label">Your name</string>
+    <string name="auth_birth_label">Date of birth</string>
+    <string name="auth_agreement">I agree to the terms of personal data processing</string>
+    <string name="auth_agreement_link">terms of personal data processing</string>
+    <string name="auth_register_button">Register</string>
+    <string name="auth_form_error">Fill all fields and accept the agreement</string>
+    <string name="auth_back">Back</string>
+    <string name="auth_register_text">Please fill in the data fields below</string>
+    <string name="number_placeholder">+7</string>
+    <string name="name_placeholder">Enter your name</string>
+    <string name="date_placeholder">DD.MM.YY</string>
+    <string name="auth_agreement_toast">This should open personal data agreement link</string>
+    <string name="birth_date_title">Select date</string>
+    <string name="birth_date_done">Done</string>
+    <string name="auth_login_title">Enter your phone number</string>
+    <string name="auth_login_button">Next</string>
+    <string name="auth_login_no_account">Don\'t have an account?</string>
+    <string name="auth_login_error_empty">Enter phone number</string>
+    <string name="auth_login_error_not_found">The specified phone number was not found</string>
+    <string name="home_unauthorized_title">Log in to the app</string>
+    <string name="home_unauthorized_subtitle">To accumulate points and liters, you need to log in to the application</string>
+    <string name="home_unauthorized_enter">Enter</string>
 </resources>

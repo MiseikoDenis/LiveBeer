@@ -1,6 +1,8 @@
 package com.fizitdev.livebeer.data.di
 
+import com.fizitdev.livebeer.data.repository.AccountRepositoryImpl
 import com.fizitdev.livebeer.data.repository.ContentRepositoryImpl
+import com.fizitdev.livebeer.domain.repository.AccountRepository
 import com.fizitdev.livebeer.domain.repository.ContentRepository
 import com.squareup.anvil.annotations.ContributesTo
 import dagger.Binds
@@ -14,4 +16,8 @@ abstract class DataModule {
     @Binds
     @Singleton
     abstract fun bindContentRepository(impl: ContentRepositoryImpl): ContentRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAccountRepository(impl: AccountRepositoryImpl): AccountRepository
 }
