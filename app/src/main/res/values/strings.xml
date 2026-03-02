@@ -48,4 +48,6 @@
     <string name="profile_phone_help_link">support</string>
     <string name="profile_save">Save</string>
     <string name="profile_app_version">App version %1$s</string>
+    <string name="info_tab_promotions">Promotions</string>
+    <string name="info_tab_news">News</string>
 </resources>

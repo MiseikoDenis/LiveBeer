@@ -48,4 +48,6 @@
     <string name="profile_phone_help_link">тех.поддержку</string>
     <string name="profile_save">Сохранить</string>
     <string name="profile_app_version">Версия приложения %1$s</string>
+    <string name="info_tab_promotions">Акции</string>
+    <string name="info_tab_news">Новости</string>
 </resources>
