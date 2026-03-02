@@ -50,4 +50,11 @@
     <string name="profile_app_version">Версия приложения %1$s</string>
     <string name="info_tab_promotions">Акции</string>
     <string name="info_tab_news">Новости</string>
+    <string name="home_greeting">Привет, %1$s!</string>
+    <string name="home_greeting_without_name">Привет!</string>
+    <string name="home_show_code">Показать мой код</string>
+    <string name="home_stay_informed">Будь в курсе</string>
+    <string name="home_code_title">Ваш накопительный код</string>
+    <string name="home_code_subtitle">Для накопления литров покажите его на кассе</string>
+    <string name="home_code_close">Закрыть</string>
 </resources>

@@ -17,7 +17,8 @@ data class ProfileUiState(
     val phone: String = "",
     val name: String = "",
     val birthEpochDay: Long? = null,
-    val smsNotificationsEnabled: Boolean = false
+    val smsNotificationsEnabled: Boolean = false,
+    val loyaltyCode: String? = null
 )
 
 class ProfileViewModel @Inject constructor(
@@ -48,7 +49,8 @@ class ProfileViewModel @Inject constructor(
                     phone = profile.phone,
                     name = profile.name,
                     birthEpochDay = profile.birthEpochDay,
-                    smsNotificationsEnabled = profile.smsNotificationsEnabled
+                    smsNotificationsEnabled = profile.smsNotificationsEnabled,
+                    loyaltyCode = profile.loyaltyCode
                 )
             }
         }

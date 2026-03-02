@@ -23,4 +23,8 @@ interface AccountRepository {
     suspend fun getSmsNotificationsEnabled(): Boolean
 
     suspend fun setSmsNotificationsEnabled(enabled: Boolean)
+
+    suspend fun setUserLoyaltyCode(code: String)
+
+    suspend fun getUserLoyaltyCode(): String?
 }

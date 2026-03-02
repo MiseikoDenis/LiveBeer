@@ -50,4 +50,11 @@
     <string name="profile_app_version">App version %1$s</string>
     <string name="info_tab_promotions">Promotions</string>
     <string name="info_tab_news">News</string>
+    <string name="home_greeting">Hi, %1$s!</string>
+    <string name="home_greeting_without_name">Hi!</string>
+    <string name="home_show_code">Show my code</string>
+    <string name="home_stay_informed">Stay informed</string>
+    <string name="home_code_title">Your loyalty code</string>
+    <string name="home_code_subtitle">Show it at checkout to accumulate liters</string>
+    <string name="home_code_close">Close</string>
 </resources>

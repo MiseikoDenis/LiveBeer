@@ -69,6 +69,7 @@ class AccountRepositoryImpl @Inject constructor(
                 .remove(KEY_USER_NAME)
                 .remove(KEY_USER_BIRTH_EPOCH_DAY)
                 .remove(KEY_SMS_NOTIFICATIONS_ENABLED)
+                .remove(KEY_USER_LOYALTY_CODE)
         }
     }
 
@@ -82,6 +83,16 @@ class AccountRepositoryImpl @Inject constructor(
         }
     }
 
+    override suspend fun setUserLoyaltyCode(code: String) {
+        prefs.edit {
+            putString(KEY_USER_LOYALTY_CODE, code)
+        }
+    }
+
+    override suspend fun getUserLoyaltyCode(): String? {
+        return prefs.getString(KEY_USER_LOYALTY_CODE, null)
+    }
+
     private companion object {
         const val PREFS_NAME = "account_prefs"
         const val KEY_LAST_LOGIN_EPOCH_DAY = "last_login_epoch_day"
@@ -90,5 +101,6 @@ class AccountRepositoryImpl @Inject constructor(
         const val KEY_USER_NAME = "user_name"
         const val KEY_USER_BIRTH_EPOCH_DAY = "user_birth_epoch_day"
         const val KEY_SMS_NOTIFICATIONS_ENABLED = "sms_notifications_enabled"
+        const val KEY_USER_LOYALTY_CODE = "user_loyalty_code"
     }
 }

@@ -13,11 +13,13 @@ class GetProfileUseCase @Inject constructor(
         val name = accountRepository.getUserName().orEmpty()
         val birthEpochDay = accountRepository.getUserBirthEpochDay() ?: return null
         val smsEnabled = accountRepository.getSmsNotificationsEnabled()
+        val loyaltyCode = accountRepository.getUserLoyaltyCode()
         return ProfileData(
             phone = phone,
             name = name,
             birthEpochDay = birthEpochDay,
-            smsNotificationsEnabled = smsEnabled
+            smsNotificationsEnabled = smsEnabled,
+            loyaltyCode = loyaltyCode
         )
     }
 }
