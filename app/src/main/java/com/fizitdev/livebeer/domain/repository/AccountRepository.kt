@@ -13,4 +13,14 @@ interface AccountRepository {
     suspend fun getUserPhone(): String?
 
     suspend fun getLastLoginIsGuest(): Boolean?
+
+    suspend fun getUserName(): String?
+
+    suspend fun getUserBirthEpochDay(): Long?
+
+    suspend fun deleteUser()
+
+    suspend fun getSmsNotificationsEnabled(): Boolean
+
+    suspend fun setSmsNotificationsEnabled(enabled: Boolean)
 }

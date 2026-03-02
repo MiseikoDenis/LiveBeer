@@ -16,8 +16,6 @@
     <string name="auth_login">Log in</string>
     <string name="auth_register">Sign up</string>
     <string name="auth_guest">Continue without account</string>
-    <string name="auth_login_stub">Login screen (stub)</string>
-    <string name="auth_register_stub">Registration screen (stub)</string>
     <string name="auth_logout">Log out</string>
     <string name="auth_register_title">Account registration</string>
     <string name="auth_phone_label">Phone number</string>
@@ -43,4 +41,11 @@
     <string name="home_unauthorized_title">Log in to the app</string>
     <string name="home_unauthorized_subtitle">To accumulate points and liters, you need to log in to the application</string>
     <string name="home_unauthorized_enter">Enter</string>
+    <string name="profile_sms_label">SMS notifications</string>
+    <string name="profile_sms_subtitle">Receive notifications about points, liters and promotions</string>
+    <string name="profile_delete_account">Delete account</string>
+    <string name="profile_phone_help">If you want to change your phone number, please contact our %1$s</string>
+    <string name="profile_phone_help_link">support</string>
+    <string name="profile_save">Save</string>
+    <string name="profile_app_version">App version %1$s</string>
 </resources>

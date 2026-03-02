@@ -16,8 +16,6 @@
     <string name="auth_login">Вход</string>
     <string name="auth_register">Регистрация</string>
     <string name="auth_guest">Войти без регистрации</string>
-    <string name="auth_login_stub">Экран логина (стаб)</string>
-    <string name="auth_register_stub">Экран регистрации (стаб)</string>
     <string name="auth_logout">Выйти</string>
     <string name="auth_register_title">Регистрация аккаунта</string>
     <string name="auth_register_text">Заполните поля данных ниже</string>
@@ -43,4 +41,11 @@
     <string name="home_unauthorized_title">Войдите в приложение</string>
     <string name="home_unauthorized_subtitle">Чтобы копить баллы и литры, вам надо  авторизоваться в приложении</string>
     <string name="home_unauthorized_enter">Войти</string>
+    <string name="profile_sms_label">СМС-уведомления</string>
+    <string name="profile_sms_subtitle">Получайте уведомления о баллах, литрах и акциях</string>
+    <string name="profile_delete_account">Удалить аккаунт</string>
+    <string name="profile_phone_help">Если вы хотите изменить номер телефона, то обратитесь в нашу %1$s</string>
+    <string name="profile_phone_help_link">тех.поддержку</string>
+    <string name="profile_save">Сохранить</string>
+    <string name="profile_app_version">Версия приложения %1$s</string>
 </resources>

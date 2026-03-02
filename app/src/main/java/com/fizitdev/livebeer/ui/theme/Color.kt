@@ -14,3 +14,6 @@ val AppOnSurfaceVariant = Color.White.copy(alpha = 0.5f)
 val AppOutline = Color(0xFF242223).copy(alpha = 0.24f)
 val AppAccentBlue = Color(0xFF007AFF)
 val AppLabelGray = Color(0xFF8E8E93)
+val AppProfilePhoneBackground = Color(0xFFE4E4E4)
+val AppProfilePhoneText = Color(0xFF000000)
+val AppSwitchThumb = Color.White

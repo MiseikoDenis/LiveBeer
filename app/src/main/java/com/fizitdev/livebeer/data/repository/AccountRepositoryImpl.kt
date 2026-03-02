@@ -52,6 +52,36 @@ class AccountRepositoryImpl @Inject constructor(
         return prefs.getBoolean(KEY_LAST_LOGIN_IS_GUEST, false)
     }
 
+    override suspend fun getUserName(): String? {
+        return prefs.getString(KEY_USER_NAME, null)
+    }
+
+    override suspend fun getUserBirthEpochDay(): Long? {
+        if (!prefs.contains(KEY_USER_BIRTH_EPOCH_DAY)) {
+            return null
+        }
+        return prefs.getLong(KEY_USER_BIRTH_EPOCH_DAY, 0L)
+    }
+
+    override suspend fun deleteUser() {
+        prefs.edit {
+            remove(KEY_USER_PHONE)
+                .remove(KEY_USER_NAME)
+                .remove(KEY_USER_BIRTH_EPOCH_DAY)
+                .remove(KEY_SMS_NOTIFICATIONS_ENABLED)
+        }
+    }
+
+    override suspend fun getSmsNotificationsEnabled(): Boolean {
+        return prefs.getBoolean(KEY_SMS_NOTIFICATIONS_ENABLED, false)
+    }
+
+    override suspend fun setSmsNotificationsEnabled(enabled: Boolean) {
+        prefs.edit {
+            putBoolean(KEY_SMS_NOTIFICATIONS_ENABLED, enabled)
+        }
+    }
+
     private companion object {
         const val PREFS_NAME = "account_prefs"
         const val KEY_LAST_LOGIN_EPOCH_DAY = "last_login_epoch_day"
@@ -59,5 +89,6 @@ class AccountRepositoryImpl @Inject constructor(
         const val KEY_USER_PHONE = "user_phone"
         const val KEY_USER_NAME = "user_name"
         const val KEY_USER_BIRTH_EPOCH_DAY = "user_birth_epoch_day"
+        const val KEY_SMS_NOTIFICATIONS_ENABLED = "sms_notifications_enabled"
     }
 }
