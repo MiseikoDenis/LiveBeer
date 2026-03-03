@@ -19,13 +19,11 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -53,7 +51,7 @@ import androidx.navigation.NavHostController
 import com.fizitdev.livebeer.BuildConfig
 import com.fizitdev.livebeer.R
 import com.fizitdev.livebeer.navigation.Routes
-import com.fizitdev.livebeer.presentation.auth.BirthDateBottomSheet
+import com.fizitdev.livebeer.presentation.auth.BirthDatePicker
 import com.fizitdev.livebeer.presentation.common.UnauthorizedMainScreen
 import com.fizitdev.livebeer.presentation.util.LocalViewModelFactory
 import com.fizitdev.livebeer.ui.theme.AppProfilePhoneBackground
@@ -99,255 +97,250 @@ fun ProfileScreen(
     } ?: ""
 
     var showDatePicker by remember { mutableStateOf(false) }
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    if (showDatePicker) {
-        ModalBottomSheet(
-            onDismissRequest = { showDatePicker = false },
-            sheetState = sheetState
-        ) {
-            BirthDateBottomSheet(
-                initialEpochDay = state.birthEpochDay,
-                onConfirm = { epochDay ->
-                    viewModel.onBirthDateChanged(epochDay)
-                    showDatePicker = false
-                },
-                onCancel = { showDatePicker = false }
-            )
-        }
-    }
-
-    Box(
-        modifier = Modifier.fillMaxSize()
+    BirthDatePicker(
+        show = showDatePicker,
+        initialEpochDay = state.birthEpochDay,
+        onConfirm = { epochDay ->
+            viewModel.onBirthDateChanged(epochDay)
+        },
+        onDismiss = { showDatePicker = false }
     ) {
-        val context = LocalContext.current
-
-        Image(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.TopCenter),
-            painter = painterResource(id = R.drawable.profile_top),
-            contentDescription = null,
-            contentScale = ContentScale.FillWidth
-        )
-
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(24.dp),
-            verticalArrangement = Arrangement.Top
+        Box(
+            modifier = Modifier.fillMaxSize()
         ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(id = R.string.screen_profile),
-                    style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
-                    modifier = Modifier.weight(1f)
-                )
-                IconButton(onClick = { viewModel.onLogoutClicked() }) {
-                    Icon(
-                        imageVector = ImageVector.vectorResource(R.drawable.log_out),
-                        contentDescription = stringResource(R.string.auth_logout),
-                        tint = MaterialTheme.colorScheme.inverseSurface
-                    )
-                }
-            }
+            val context = LocalContext.current
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Image(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.TopCenter),
+                painter = painterResource(id = R.drawable.profile_top),
+                contentDescription = null,
+                contentScale = ContentScale.FillWidth
+            )
 
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.Top
             ) {
-                Text(
-                    text = stringResource(R.string.auth_name_label),
-                    color = MaterialTheme.colorScheme.inverseSurface,
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 4.dp)
-                )
-                OutlinedTextField(
-                    value = state.name,
-                    onValueChange = viewModel::onNameChanged,
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = MaterialTheme.colorScheme.background,
-                        unfocusedContainerColor = MaterialTheme.colorScheme.background,
-                        disabledContainerColor = MaterialTheme.colorScheme.background,
-                        errorContainerColor = MaterialTheme.colorScheme.background
-                    )
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Text(
-                    text = stringResource(R.string.auth_birth_label),
-                    color = MaterialTheme.colorScheme.inverseSurface,
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 4.dp)
-                )
-                OutlinedTextField(
-                    value = birthDateText,
-                    onValueChange = {},
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { showDatePicker = true },
-                    enabled = false,
-                    readOnly = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = MaterialTheme.colorScheme.background,
-                        unfocusedContainerColor = MaterialTheme.colorScheme.background,
-                        disabledContainerColor = MaterialTheme.colorScheme.background,
-                        errorContainerColor = MaterialTheme.colorScheme.background
-                    )
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Text(
-                    text = stringResource(R.string.auth_phone_label),
-                    color = MaterialTheme.colorScheme.inverseSurface,
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 4.dp)
-                )
-                OutlinedTextField(
-                    value = state.phone,
-                    onValueChange = {},
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = false,
-                    readOnly = true,
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = AppProfilePhoneBackground,
-                        unfocusedContainerColor = AppProfilePhoneBackground,
-                        disabledContainerColor = AppProfilePhoneBackground,
-                        errorContainerColor = AppProfilePhoneBackground,
-                        disabledTextColor = AppProfilePhoneText,
-                        focusedTextColor = AppProfilePhoneText,
-                        unfocusedTextColor = AppProfilePhoneText
-                    )
-                )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                val supportLink = stringResource(R.string.profile_phone_help_link)
-                val fullText = stringResource(R.string.profile_phone_help, supportLink)
-                val start = fullText.indexOf(supportLink)
-                val annotated: AnnotatedString = if (start >= 0) {
-                    buildAnnotatedString {
-                        append(fullText)
-                        addStyle(
-                            style = SpanStyle(color = MaterialTheme.colorScheme.inversePrimary),
-                            start = start,
-                            end = start + supportLink.length
-                        )
-                    }
-                } else {
-                    AnnotatedString(fullText)
-                }
-
-                Text(
-                    text = annotated,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.inverseSurface,
-                    modifier = Modifier.clickable {
-                        if (start >= 0) {
-                            Toast
-                                .makeText(context, "Тех Поддержка", Toast.LENGTH_SHORT)
-                                .show()
-                        }
-                    }
-                )
-
-                Spacer(modifier = Modifier.height(24.dp))
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(8.dp)
-                        .background(AppProfilePhoneBackground)
-                )
-
-                Spacer(modifier = Modifier.height(16.dp))
-
                 Row(
                     modifier = Modifier
                         .fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        modifier = Modifier.weight(1f),
-                        text = stringResource(R.string.profile_sms_label),
-                        style = MaterialTheme.typography.bodyLarge
+                        text = stringResource(id = R.string.screen_profile),
+                        style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold),
+                        modifier = Modifier.weight(1f)
                     )
-
-                    Switch(
-                        checked = state.smsNotificationsEnabled,
-                        onCheckedChange = viewModel::onSmsNotificationsChanged,
-                        colors = SwitchDefaults.colors(
-                            checkedThumbColor = AppSwitchThumb,
-                            checkedTrackColor = MaterialTheme.colorScheme.inversePrimary,
-                            uncheckedThumbColor = AppSwitchThumb,
-                            uncheckedTrackColor = MaterialTheme.colorScheme.outline
+                    IconButton(onClick = { viewModel.onLogoutClicked() }) {
+                        Icon(
+                            imageVector = ImageVector.vectorResource(R.drawable.log_out),
+                            contentDescription = stringResource(R.string.auth_logout),
+                            tint = MaterialTheme.colorScheme.inverseSurface
                         )
-                    )
+                    }
                 }
 
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(1.dp)
-                        .background(AppProfilePhoneBackground)
-                )
+                Spacer(modifier = Modifier.height(16.dp))
 
-                Text(
-                    text = stringResource(R.string.profile_delete_account),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.error,
+                Column(
                     modifier = Modifier
-                        .clickable { viewModel.onDeleteAccountClicked() }
-                        .padding(vertical = 18.dp)
-                )
-
-                Spacer(modifier = Modifier.weight(1f))
-
-                Button(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp),
-                    onClick = { viewModel.onSaveClicked() },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.primary,
-                        contentColor = MaterialTheme.colorScheme.onPrimary
-                    ),
-                    shape = MaterialTheme.shapes.small
+                        .fillMaxSize()
                 ) {
                     Text(
-                        text = stringResource(R.string.profile_save),
-                        textAlign = TextAlign.Center,
-                        fontSize = 16.sp
+                        text = stringResource(R.string.auth_name_label),
+                        color = MaterialTheme.colorScheme.inverseSurface,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 4.dp)
+                    )
+                    OutlinedTextField(
+                        value = state.name,
+                        onValueChange = viewModel::onNameChanged,
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = MaterialTheme.colorScheme.background,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.background,
+                            disabledContainerColor = MaterialTheme.colorScheme.background,
+                            errorContainerColor = MaterialTheme.colorScheme.background
+                        )
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Text(
+                        text = stringResource(R.string.auth_birth_label),
+                        color = MaterialTheme.colorScheme.inverseSurface,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 4.dp)
+                    )
+                    OutlinedTextField(
+                        value = birthDateText,
+                        onValueChange = {},
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { showDatePicker = true },
+                        enabled = false,
+                        readOnly = true,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = MaterialTheme.colorScheme.background,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.background,
+                            disabledContainerColor = MaterialTheme.colorScheme.background,
+                            errorContainerColor = MaterialTheme.colorScheme.background
+                        )
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Text(
+                        text = stringResource(R.string.auth_phone_label),
+                        color = MaterialTheme.colorScheme.inverseSurface,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 4.dp)
+                    )
+                    OutlinedTextField(
+                        value = state.phone,
+                        onValueChange = {},
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = false,
+                        readOnly = true,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedContainerColor = AppProfilePhoneBackground,
+                            unfocusedContainerColor = AppProfilePhoneBackground,
+                            disabledContainerColor = AppProfilePhoneBackground,
+                            errorContainerColor = AppProfilePhoneBackground,
+                            disabledTextColor = AppProfilePhoneText,
+                            focusedTextColor = AppProfilePhoneText,
+                            unfocusedTextColor = AppProfilePhoneText
+                        )
+                    )
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    val supportLink = stringResource(R.string.profile_phone_help_link)
+                    val fullText = stringResource(R.string.profile_phone_help, supportLink)
+                    val start = fullText.indexOf(supportLink)
+                    val annotated: AnnotatedString = if (start >= 0) {
+                        buildAnnotatedString {
+                            append(fullText)
+                            addStyle(
+                                style = SpanStyle(color = MaterialTheme.colorScheme.inversePrimary),
+                                start = start,
+                                end = start + supportLink.length
+                            )
+                        }
+                    } else {
+                        AnnotatedString(fullText)
+                    }
+
+                    Text(
+                        text = annotated,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.inverseSurface,
+                        modifier = Modifier.clickable {
+                            if (start >= 0) {
+                                Toast
+                                    .makeText(context, "Тех Поддержка", Toast.LENGTH_SHORT)
+                                    .show()
+                            }
+                        }
+                    )
+
+                    Spacer(modifier = Modifier.height(24.dp))
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(8.dp)
+                            .background(AppProfilePhoneBackground)
+                    )
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            modifier = Modifier.weight(1f),
+                            text = stringResource(R.string.profile_sms_label),
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+
+                        Switch(
+                            checked = state.smsNotificationsEnabled,
+                            onCheckedChange = viewModel::onSmsNotificationsChanged,
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = AppSwitchThumb,
+                                checkedTrackColor = MaterialTheme.colorScheme.inversePrimary,
+                                uncheckedThumbColor = AppSwitchThumb,
+                                uncheckedTrackColor = MaterialTheme.colorScheme.outline
+                            )
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(1.dp)
+                            .background(AppProfilePhoneBackground)
+                    )
+
+                    Text(
+                        text = stringResource(R.string.profile_delete_account),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.error,
+                        modifier = Modifier
+                            .clickable { viewModel.onDeleteAccountClicked() }
+                            .padding(vertical = 18.dp)
+                    )
+
+                    Spacer(modifier = Modifier.weight(1f))
+
+                    Button(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(52.dp),
+                        onClick = { viewModel.onSaveClicked() },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
+                        shape = MaterialTheme.shapes.small
+                    ) {
+                        Text(
+                            text = stringResource(R.string.profile_save),
+                            textAlign = TextAlign.Center,
+                            fontSize = 16.sp
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Text(
+                        text = stringResource(
+                            R.string.profile_app_version,
+                            BuildConfig.VERSION_NAME
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.inverseSurface,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 4.dp),
+                        textAlign = TextAlign.Center
                     )
                 }
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Text(
-                    text = stringResource(R.string.profile_app_version, BuildConfig.VERSION_NAME),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.inverseSurface,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 4.dp),
-                    textAlign = TextAlign.Center
-                )
             }
         }
     }
