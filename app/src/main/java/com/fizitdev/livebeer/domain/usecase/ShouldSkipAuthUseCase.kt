@@ -11,6 +11,10 @@ class ShouldSkipAuthUseCase @Inject constructor(
     suspend operator fun invoke(): Boolean {
         val lastEpochDay = accountRepository.getLastLoginEpochDay() ?: return false
         val todayEpochDay = TimeUnit.MILLISECONDS.toDays(System.currentTimeMillis())
-        return lastEpochDay == todayEpochDay
+        if (lastEpochDay != todayEpochDay) {
+            return false
+        }
+        val isGuest = accountRepository.getLastLoginIsGuest() ?: false
+        return !isGuest
     }
 }

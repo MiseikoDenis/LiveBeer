@@ -19,7 +19,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -95,28 +94,26 @@ fun RegisterScreen(
         ) {
             val backColor = MaterialTheme.colorScheme.inversePrimary
 
-            IconButton(
-                modifier = Modifier.fillMaxWidth(),
-                onClick = {
-                    navController.popBackStack(Routes.AUTH_CHOICE, inclusive = false)
-                }
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth(),
-                    horizontalArrangement = Arrangement.Start
+            Row(
+                modifier = Modifier.clickable(
+                    indication = null,
+                    interactionSource = androidx.compose.foundation.interaction.MutableInteractionSource()
                 ) {
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
-                        contentDescription = stringResource(R.string.auth_back),
-                        tint = backColor
-                    )
-                    Text(
-                        text = stringResource(R.string.auth_back),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = backColor,
-                    )
-                }
+                    navController.popBackStack()
+                },
+                horizontalArrangement = Arrangement.Start,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
+                    contentDescription = stringResource(R.string.auth_back),
+                    tint = backColor
+                )
+                Text(
+                    text = stringResource(R.string.auth_back),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = backColor
+                )
             }
 
             Spacer(modifier = Modifier.height(56.dp))

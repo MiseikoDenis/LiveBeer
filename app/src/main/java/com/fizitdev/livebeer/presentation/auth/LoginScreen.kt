@@ -16,7 +16,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBackIos
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
@@ -66,29 +65,27 @@ fun LoginScreen(
     ) {
         val backColor = MaterialTheme.colorScheme.inversePrimary
 
-        IconButton(
-            modifier = Modifier.fillMaxWidth(),
-            onClick = {
-                navController.popBackStack(Routes.AUTH_CHOICE, inclusive = false)
-            }
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Start,
-                verticalAlignment = Alignment.CenterVertically
+        Row(
+            modifier = Modifier.clickable(
+                indication = null,
+                interactionSource = androidx.compose.foundation.interaction.MutableInteractionSource()
             ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
-                    contentDescription = stringResource(R.string.auth_back),
-                    tint = backColor
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(
-                    text = stringResource(R.string.auth_back),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = backColor
-                )
-            }
+                navController.popBackStack()
+            },
+            horizontalArrangement = Arrangement.Start,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBackIos,
+                contentDescription = stringResource(R.string.auth_back),
+                tint = backColor
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(
+                text = stringResource(R.string.auth_back),
+                style = MaterialTheme.typography.bodyLarge,
+                color = backColor
+            )
         }
 
         Spacer(modifier = Modifier.height(56.dp))
